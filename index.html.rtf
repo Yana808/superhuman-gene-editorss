@@ -1,0 +1,306 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <meta charset="UTF-8">\
+  <title>Superhuman Gene Editor</title>\
+  <style>\
+    body \{\
+      font-family: 'Segoe UI', sans-serif;\
+      background: linear-gradient(135deg, #0f0f2e, #000000);\
+      color: #ffffff;\
+      text-align: center;\
+      padding: 40px;\
+      overflow-x: hidden;\
+    \}\
+\
+    /* DNA Background */\
+    .dna-background \{\
+      position: fixed;\
+      top: 0;\
+      left: 0;\
+      width: 100%;\
+      height: 100%;\
+      z-index: 0;\
+      pointer-events: none;\
+      background-image:\
+        radial-gradient(circle at 50% 0%, #00ffe5 2px, transparent 2px),\
+        radial-gradient(circle at 50% 100%, #00ffe5 2px, transparent 2px),\
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),\
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);\
+      background-size: 30px 60px, 30px 60px, 30px 30px, 30px 30px;\
+      background-repeat: repeat;\
+      background-position: 0 0, 0 30px, 0 0, 0 0;\
+      opacity: 0.07;\
+      animation: scrollDNA 20s linear infinite;\
+    \}\
+\
+    @keyframes scrollDNA \{\
+      0% \{\
+        background-position: 0 0, 0 30px, 0 0, 0 0;\
+      \}\
+      100% \{\
+        background-position: 0 1000px, 0 1030px, 0 1000px, 0 1000px;\
+      \}\
+    \}\
+\
+    #content \{\
+      position: relative;\
+      z-index: 1;\
+    \}\
+\
+    h1 \{\
+      color: #00ffe5;\
+      font-size: 3rem;\
+      text-shadow: 3px 3px #008080;\
+      margin-bottom: 10px;\
+    \}\
+\
+    p \{\
+      font-size: 1.2rem;\
+      color: #ccc;\
+      margin-bottom: 40px;\
+    \}\
+\
+    .genes \{\
+      display: grid;\
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\
+      gap: 25px;\
+      max-width: 900px;\
+      margin: 0 auto;\
+    \}\
+\
+    .gene-card \{\
+      background: rgba(255, 255, 255, 0.05);\
+      border: 1px solid #00ffe566;\
+      border-radius: 12px;\
+      padding: 20px;\
+      transition: transform 0.3s, box-shadow 0.3s;\
+      position: relative;\
+    \}\
+\
+    .gene-card:hover \{\
+      transform: scale(1.03);\
+      box-shadow: 0 0 20px #00ffe5aa;\
+    \}\
+\
+    .gene-title \{\
+      font-size: 1.4rem;\
+      font-weight: bold;\
+      margin-bottom: 10px;\
+    \}\
+\
+    .gene-desc \{\
+      font-size: 1rem;\
+      color: #cfd8dc;\
+      margin-bottom: 15px;\
+    \}\
+\
+    .add-btn \{\
+      padding: 10px 16px;\
+      border: none;\
+      border-radius: 8px;\
+      font-weight: bold;\
+      font-size: 1rem;\
+      cursor: pointer;\
+      color: white;\
+      transition: background 0.3s;\
+    \}\
+\
+    .X-STRONG \{ background: #e53935; \}\
+    .NIGHT-VISION \{ background: #8e24aa; \}\
+    .AQUA-LUNG \{ background: #1e88e5; \}\
+    .MIND-LINK \{ background: #43a047; \}\
+    .HYPER-HEAL \{ background: #fdd835; color: #000; \}\
+    .SPEED-RUNNER \{ background: #ff6f00; \}\
+\
+    .add-btn:hover \{\
+      opacity: 0.85;\
+    \}\
+\
+    #superpower \{\
+      margin-top: 50px;\
+      font-size: 1.3rem;\
+      color: #76ff03;\
+      text-shadow: 1px 1px #000;\
+    \}\
+\
+    ul \{\
+      list-style: none;\
+      padding: 0;\
+    \}\
+\
+    li \{\
+      margin: 10px 0;\
+      font-size: 1.1rem;\
+    \}\
+\
+    .remove-btn \{\
+      margin-left: 10px;\
+      background: #ff1744;\
+      border: none;\
+      color: white;\
+      padding: 2px 8px;\
+      font-size: 0.9rem;\
+      border-radius: 5px;\
+      cursor: pointer;\
+    \}\
+\
+    .remove-btn:hover \{\
+      background: #ff5252;\
+    \}\
+\
+    .fade-in \{\
+      animation: fadeIn 0.5s ease;\
+    \}\
+\
+    @keyframes fadeIn \{\
+      from \{ opacity: 0; transform: translateY(10px); \}\
+      to \{ opacity: 1; transform: translateY(0); \}\
+    \}\
+  </style>\
+</head>\
+<body>\
+  <div class="dna-background"></div>\
+  <div id="content">\
+    <h1>\uc0\u55358 \u56812  Superhuman Gene Editor</h1>\
+    <p>Select from a catalog of powerful genes and evolve your ultimate superhuman form!</p>\
+\
+    <div class="genes" id="geneContainer"></div>\
+\
+    <div id="superpower" class="fade-in"></div>\
+  </div>\
+\
+  <audio id="geneSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_624491f9f3.mp3?filename=button-124476.mp3"></audio>\
+\
+  <script>\
+    const geneCatalog = \{\
+      "X-STRONG": \{\
+        name: "X-STRONG",\
+        colorClass: "X-STRONG",\
+        power: "\uc0\u55357 \u56490  Super Strength",\
+        desc: "Grants immense muscle power and bone density\'97capable of lifting vehicles and smashing walls effortlessly."\
+      \},\
+      "NIGHT-VISION": \{\
+        name: "NIGHT-VISION",\
+        colorClass: "NIGHT-VISION",\
+        power: "\uc0\u55358 \u56713  Night Vision",\
+        desc: "Adapt your eyes to total darkness\'97perfect for nocturnal missions or stealth operations."\
+      \},\
+      "AQUA-LUNG": \{\
+        name: "AQUA-LUNG",\
+        colorClass: "AQUA-LUNG",\
+        power: "\uc0\u55356 \u57098  Breathe Underwater",\
+        desc: "Enables respiration in aquatic environments. Explore ocean depths without a tank."\
+      \},\
+      "MIND-LINK": \{\
+        name: "MIND-LINK",\
+        colorClass: "MIND-LINK",\
+        power: "\uc0\u55358 \u56800  Telepathy",\
+        desc: "Communicate with others using thoughts alone. Share ideas and read minds in real-time."\
+      \},\
+      "HYPER-HEAL": \{\
+        name: "HYPER-HEAL",\
+        colorClass: "HYPER-HEAL",\
+        power: "\uc0\u55358 \u56953  Rapid Healing",\
+        desc: "Cells regenerate at accelerated rates\'97recover from wounds and illness in minutes."\
+      \},\
+      "SPEED-RUNNER": \{\
+        name: "SPEED-RUNNER",\
+        colorClass: "SPEED-RUNNER",\
+        power: "\uc0\u9889  Super Speed",\
+        desc: "Run at supersonic speeds, dodge bullets, and perform high-speed tasks in the blink of an eye."\
+      \}\
+    \};\
+\
+    let genome = JSON.parse(localStorage.getItem('genome')) || [];\
+\
+    const geneContainer = document.getElementById('geneContainer');\
+    const superpowerDiv = document.getElementById('superpower');\
+    const sound = document.getElementById("geneSound");\
+\
+    function initGenes() \{\
+      geneContainer.innerHTML = '';\
+      for (const [key, gene] of Object.entries(geneCatalog)) \{\
+        const card = document.createElement('div');\
+        card.className = 'gene-card fade-in';\
+\
+        const title = document.createElement('div');\
+        title.className = 'gene-title';\
+        title.textContent = gene.name;\
+\
+        const desc = document.createElement('div');\
+        desc.className = 'gene-desc';\
+        desc.textContent = gene.desc;\
+\
+        const button = document.createElement('button');\
+        button.className = `add-btn $\{gene.colorClass\}`;\
+        button.textContent = genome.includes(key) ? "\uc0\u10003  Added" : "Add Gene";\
+        button.disabled = genome.includes(key);\
+        button.onclick = () => addGene(key);\
+\
+        card.appendChild(title);\
+        card.appendChild(desc);\
+        card.appendChild(button);\
+\
+        geneContainer.appendChild(card);\
+      \}\
+    \}\
+\
+    function addGene(gene) \{\
+      if (!genome.includes(gene)) \{\
+        genome.push(gene);\
+        playSound();\
+        saveGenome();\
+        updateUI();\
+      \}\
+    \}\
+\
+    function removeGene(gene) \{\
+      genome = genome.filter(g => g !== gene);\
+      saveGenome();\
+      updateUI();\
+    \}\
+\
+    function updateUI() \{\
+      initGenes();\
+      const powers = genome.map(g => geneCatalog[g]?.power);\
+      superpowerDiv.innerHTML = `\
+        <div class="fade-in">\
+          <h2>\uc0\u55358 \u56812  Your Genome:</h2>\
+          <p>$\{genome.join(' + ') || "No genes selected."\}</p>\
+          $\{genome.length > 0 ? `\
+            <h2>\uc0\u55358 \u56760  Unlocked Superpowers:</h2>\
+            <ul>\
+              $\{genome.map(g => `\
+                <li>$\{geneCatalog[g]?.power\}\
+                  <button class="remove-btn" onclick="removeGene('$\{g\}')">Remove</button>\
+                </li>`).join('')\}\
+            </ul>\
+          ` : ""\}\
+        </div>\
+      `;\
+    \}\
+\
+    function playSound() \{\
+      sound.currentTime = 0;\
+      sound.play();\
+    \}\
+\
+    function saveGenome() \{\
+      localStorage.setItem('genome', JSON.stringify(genome));\
+    \}\
+\
+    // Initialize on load\
+    initGenes();\
+    updateUI();\
+  </script>\
+</body>\
+</html>\
+}
